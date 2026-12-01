@@ -1,0 +1,105 @@
+---
+import '../styles/global.css';
+import { MENU_ITEMS, CATEGORY_TABS } from '../data/menu';
+import { STORE_INFO } from '../data/store';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+}
+
+const {
+  title = 'BarQ Coffee — Kopi, Minuman Rempah, Roti Bakar & Comfort Food',
+  description = 'Menu lengkap BarQ Coffee: kopi ice & hot mulai 10k, Saraba, Roti BarQ, roti bakar, cemilan, hingga nasi goreng, cuankie, dan seblak.',
+  canonicalPath = '/',
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, STORE_INFO.siteUrl).toString();
+const ogImageUrl =
+  'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Es_kopi_susu_kekinian_di_Sukapura.jpg/960px-Es_kopi_susu_kekinian_di_Sukapura.jpg';
+
+const menuSectionsJsonLd = CATEGORY_TABS.filter((tab) => tab.id !== 'all').map(
+  (tab) => {
+    const sectionItems = MENU_ITEMS.filter((item) => item.category === tab.id);
+    return {
+      '@type': 'MenuSection',
+      name: tab.label,
+      hasMenuItem: sectionItems.map((item) => ({
+        '@type': 'MenuItem',
+        name: item.name,
+        description: item.description,
+        ...(item.imageUrl ? { image: item.imageUrl } : {}),
+        offers: {
+          '@type': 'Offer',
+          price: item.price,
+          priceCurrency: 'IDR',
+          availability: 'https://schema.org/InStock',
+        },
+      })),
+    };
+  }
+);
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'CafeOrCoffeeShop',
+  name: STORE_INFO.name,
+  description,
+  url: STORE_INFO.siteUrl,
+  image: ogImageUrl,
+  priceRange: 'Rp 10.000 - Rp 35.000',
+  servesCuisine: ['Indonesian', 'Coffee', 'Comfort Food'],
+  openingHours: 'Mo-Su 08:00-23:00',
+  hasMenu: {
+    '@type': 'Menu',
+    name: `Daftar Menu ${STORE_INFO.name}`,
+    hasMenuSection: menuSectionsJsonLd,
+  },
+};
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#143326" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content={STORE_INFO.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Fonts: Bricolage Grotesque & Manrope -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={JSON.stringify(structuredData)}
+    />
+  </head>
+  <body class="min-h-screen bg-porcelain text-espresso-ink antialiased">
+    <slot />
+  </body>
+</html>

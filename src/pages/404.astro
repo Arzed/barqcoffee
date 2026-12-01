@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import LocationFooter from '../components/LocationFooter.astro';
+---
+
+<BaseLayout
+  title="Halaman Tidak Ditemukan — BarQ Coffee"
+  description="Halaman yang Anda cari tidak tersedia. Kembali ke menu lengkap BarQ Coffee."
+  canonicalPath="/404"
+>
+  <Navbar />
+  <main class="mx-auto flex min-h-[60vh] max-w-3xl flex-col items-start justify-center px-4 py-20 sm:px-6">
+    <h1 class="font-display text-4xl font-extrabold text-espresso-ink sm:text-5xl">
+      Meja ini kosong.
+    </h1>
+    <p class="mt-4 text-base text-roast-muted">
+      Halaman yang Anda buka tidak ditemukan atau sudah dipindahkan. Kembali ke beranda untuk melihat seluruh 38 menu BarQ Coffee.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a
+        href="/"
+        class="rounded-full bg-pandan-deep px-6 py-3 text-sm font-bold text-porcelain hover:bg-pandan-mid"
+      >
+        Kembali ke Beranda
+      </a>
+      <a
+        href="/#menu"
+        class="rounded-full border border-line-soft bg-sage-mist px-6 py-3 text-sm font-semibold text-espresso-ink hover:border-pandan-deep"
+      >
+        Lihat Daftar Menu
+      </a>
+    </div>
+  </main>
+  <LocationFooter />
+</BaseLayout>

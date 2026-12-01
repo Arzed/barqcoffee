@@ -1,0 +1,55 @@
+---
+import CartTrigger from './CartTrigger';
+import { STORE_INFO } from '../data/store';
+---
+
+<header class="sticky top-0 z-40 border-b border-line-soft bg-porcelain/95 backdrop-blur-sm">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+    <a
+      href="/"
+      class="inline-flex items-center gap-2.5 font-display text-xl font-extrabold tracking-tight text-pandan-deep"
+    >
+      <span
+        class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-pandan-deep text-porcelain"
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 32 32" class="h-5 w-5" fill="none">
+          <path
+            d="M10 8H17.5C20.5376 8 23 10.4624 23 13.5C23 15.3292 22.1066 16.9498 20.7327 17.9478C22.4119 18.8842 23.5 20.6774 23.5 22.75C23.5 25.7876 21.0376 28.25 18 28.25H10V8Z"
+            stroke="#F7F4EC"
+            stroke-width="2.2"
+            stroke-linejoin="round"
+          />
+          <path d="M10 18H18" stroke="#D9A441" stroke-width="2.2" stroke-linecap="round" />
+          <circle cx="24.5" cy="7" r="2" fill="#C25E24" />
+        </svg>
+      </span>
+      <span>{STORE_INFO.name}</span>
+    </a>
+
+    <nav aria-label="Navigasi utama" class="hidden items-center gap-7 text-sm font-semibold text-espresso-ink md:flex">
+      <a href="#signature" class="transition-colors hover:text-gula-aren">
+        Signature
+      </a>
+      <a href="#menu" class="transition-colors hover:text-gula-aren">
+        Semua Menu
+      </a>
+      <a href="#pairing" class="transition-colors hover:text-gula-aren">
+        Pairing
+      </a>
+      <a href="#lokasi" class="transition-colors hover:text-gula-aren">
+        Lokasi
+      </a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a
+        href="#menu"
+        class="hidden text-sm font-semibold text-roast-muted transition-colors hover:text-pandan-deep sm:inline-block md:hidden"
+      >
+        Menu
+      </a>
+      <CartTrigger client:load />
+    </div>
+  </div>
+</header>

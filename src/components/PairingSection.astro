@@ -1,0 +1,51 @@
+---
+import ComboAddButton from './ComboAddButton';
+import { PAIRING_COMBOS, formatPrice } from '../data/menu';
+---
+
+<section id="pairing" class="border-y border-line-soft bg-sage-mist py-16 md:py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="max-w-xl">
+      <h2 class="font-display text-3xl font-extrabold tracking-tight text-espresso-ink sm:text-4xl">
+        Pasangan Paling Klop
+      </h2>
+      <p class="mt-3 text-base text-roast-muted">
+        Bingung mulai dari mana? Pilih kombinasi minuman dan makanan favorit yang langsung masuk ke catatan pesanan.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
+      {PAIRING_COMBOS.map((combo) => (
+        <article class="flex flex-col justify-between rounded-2xl border border-line-soft bg-porcelain p-6">
+          <div>
+            <div class="flex items-baseline justify-between gap-3">
+              <h3 class="font-display text-xl font-bold text-espresso-ink">
+                {combo.title}
+              </h3>
+              <span class="price-num shrink-0 font-display text-lg font-extrabold text-gula-aren">
+                {formatPrice(combo.totalPrice)}
+              </span>
+            </div>
+
+            <p class="mt-2.5 text-sm leading-relaxed text-roast-muted">
+              {combo.subtitle}
+            </p>
+
+            <ul class="mt-5 space-y-2 border-t border-line-soft pt-4 text-sm font-medium text-espresso-ink">
+              {combo.items.map((part) => (
+                <li class="flex items-center justify-between">
+                  <span>{part.label}</span>
+                  <span class="h-1.5 w-1.5 rounded-full bg-gula-aren" aria-hidden="true" />
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="mt-6">
+            <ComboAddButton client:load combo={combo} />
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
